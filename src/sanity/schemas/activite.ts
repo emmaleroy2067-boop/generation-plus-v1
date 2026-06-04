@@ -1,110 +1,141 @@
-import { defineField, defineType } from 'sanity'
+import { defineField, defineType } from "sanity";
 
 export const activite = defineType({
-  name: 'activite',
-  title: 'Activités',
-  type: 'document',
+  name: "activite",
+  title: "Activités",
+  type: "document",
   fields: [
     defineField({
-      name: 'nom',
-      title: 'Nom',
-      type: 'string',
+      name: "nom",
+      title: "Nom de l'activité",
+      type: "string",
       validation: (Rule) => Rule.required(),
     }),
     defineField({
-      name: 'slug',
-      title: 'Slug',
-      type: 'slug',
-      options: { source: 'nom', maxLength: 96 },
+      name: "slug",
+      title: "Slug URL",
+      type: "slug",
+      options: { source: "nom", maxLength: 96 },
       validation: (Rule) => Rule.required(),
     }),
     defineField({
-      name: 'image',
-      title: 'Image',
-      type: 'image',
+      name: "categorie",
+      title: "Catégorie",
+      type: "string",
+      options: {
+        list: [
+          { title: "Sport & Bien-être", value: "sport-bien-etre" },
+          { title: "Culture & Art", value: "culture-art" },
+          { title: "Voyage & Découverte", value: "voyage-decouverte" },
+          { title: "Gastronomie", value: "gastronomie" },
+          { title: "Numérique & Formation", value: "numerique-formation" },
+          { title: "Nature & Jardinage", value: "nature-jardinage" },
+          { title: "Bénévolat & Solidarité", value: "benevolat-solidarite" },
+        ],
+        layout: "dropdown",
+      },
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: "ville",
+      title: "Ville",
+      type: "string",
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: "departement",
+      title: "Département",
+      type: "string",
+    }),
+    defineField({
+      name: "duree",
+      title: "Durée",
+      type: "string",
+      description: "Ex : 2h, Demi-journée, 3 jours",
+    }),
+    defineField({
+      name: "difficulte",
+      title: "Niveau de difficulté",
+      type: "string",
+      options: {
+        list: [
+          { title: "Facile", value: "facile" },
+          { title: "Intermédiaire", value: "intermediaire" },
+          { title: "Avancé", value: "avance" },
+        ],
+        layout: "radio",
+      },
+    }),
+    defineField({
+      name: "nombrePlaces",
+      title: "Nombre de places",
+      type: "number",
+      validation: (Rule) => Rule.min(1),
+    }),
+    defineField({
+      name: "description",
+      title: "Description",
+      type: "text",
+      rows: 5,
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: "image",
+      title: "Image",
+      type: "image",
       options: { hotspot: true },
       fields: [
         defineField({
-          name: 'alt',
-          title: 'Texte alternatif',
-          type: 'string',
+          name: "alt",
+          title: "Texte alternatif",
+          type: "string",
+          validation: (Rule) => Rule.required(),
         }),
       ],
     }),
     defineField({
-      name: 'description',
-      title: 'Description courte',
-      type: 'text',
-      rows: 3,
+      name: "lienInscription",
+      title: "Lien d'inscription",
+      type: "url",
     }),
     defineField({
-      name: 'contenu',
-      title: 'Description détaillée',
-      type: 'array',
+      name: "dates",
+      title: "Date(s)",
+      type: "array",
       of: [
         {
-          type: 'block',
-          styles: [
-            { title: 'Normal', value: 'normal' },
-            { title: 'H2', value: 'h2' },
-            { title: 'H3', value: 'h3' },
+          type: "object",
+          fields: [
+            { name: "date", type: "datetime", title: "Date et heure" },
+            { name: "placesRestantes", type: "number", title: "Places restantes" },
           ],
+          preview: {
+            select: { title: "date" },
+          },
         },
-        { type: 'image', options: { hotspot: true } },
       ],
     }),
     defineField({
-      name: 'categorie',
-      title: 'Catégorie',
-      type: 'string',
-      options: {
-        list: [
-          { title: 'Sport & Fitness', value: 'sport' },
-          { title: 'Culture & Arts', value: 'culture' },
-          { title: 'Nature & Plein air', value: 'nature' },
-          { title: 'Social & Rencontres', value: 'social' },
-          { title: 'Créativité', value: 'creativite' },
-          { title: 'Bien-être', value: 'bien-etre' },
-        ],
-      },
+      name: "prix",
+      title: "Prix (laisser vide si gratuit)",
+      type: "number",
+      description: "En euros",
+      validation: (Rule) => Rule.min(0),
     }),
     defineField({
-      name: 'niveauDifficulte',
-      title: 'Niveau de difficulté',
-      type: 'string',
-      options: {
-        list: [
-          { title: 'Facile', value: 'facile' },
-          { title: 'Modéré', value: 'modere' },
-          { title: 'Difficile', value: 'difficile' },
-        ],
-      },
-    }),
-    defineField({
-      name: 'duree',
-      title: 'Durée estimée',
-      type: 'string',
-      description: 'Ex : 1h, 30 min, demi-journée',
-    }),
-    defineField({
-      name: 'tags',
-      title: 'Tags',
-      type: 'array',
-      of: [{ type: 'string' }],
-      options: { layout: 'tags' },
-    }),
-    defineField({
-      name: 'enAvant',
-      title: 'Mettre en avant',
-      type: 'boolean',
-      initialValue: false,
+      name: "organisateur",
+      title: "Organisateur",
+      type: "string",
     }),
   ],
   preview: {
     select: {
-      title: 'nom',
-      subtitle: 'categorie',
-      media: 'image',
+      title: "nom",
+      subtitle: "ville",
+      media: "image",
+    },
+    prepare({ title, subtitle, media }) {
+      return { title, subtitle: subtitle || "Ville non précisée", media };
     },
   },
-})
+});
