@@ -1,21 +1,23 @@
 {
-  "name": "les-belles-annees-tmp",
+  "name": "les-belles-annees",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --turbo",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
   },
   "dependencies": {
-    "@sanity/image-url": "^2.1.1",
-    "@sanity/vision": "^5.25.1",
+    "@sanity/image-url": "^1.2.0",
+    "@sanity/vision": "^3.99.0",
     "next": "14.2.35",
-    "next-sanity": "^9.12.3",
+    "next-sanity": "^7.1.4",
     "react": "^18",
+    "react-compiler-runtime": "^1.0.0",
     "react-dom": "^18",
-    "sanity": "^5.25.1"
+    "sanity": "^3.99.0",
+    "styled-components": "^6.4.1"
   },
   "devDependencies": {
     "@types/node": "^20",
