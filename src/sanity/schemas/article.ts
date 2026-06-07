@@ -1,96 +1,212 @@
-import { defineField, defineType } from 'sanity'
+import { defineField, defineType } from "sanity";
 
 export const article = defineType({
-  name: 'article',
-  title: 'Articles',
-  type: 'document',
+  name: "article",
+  title: "Articles",
+  type: "document",
   fields: [
     defineField({
-      name: 'titre',
-      title: 'Titre',
-      type: 'string',
+      name: "titre",
+      title: "Titre",
+      type: "string",
+      validation: (Rule) => Rule.required().max(120),
+    }),
+    defineField({
+      name: "slug",
+      title: "Slug URL",
+      type: "slug",
+      options: { source: "titre", maxLength: 96 },
       validation: (Rule) => Rule.required(),
     }),
     defineField({
-      name: 'slug',
-      title: 'Slug',
-      type: 'slug',
-      options: { source: 'titre', maxLength: 96 },
+      name: "rubrique",
+      title: "Rubrique",
+      type: "string",
+      options: {
+        list: [
+          { title: "Santé & Vitalité", value: "sante-vitalite" },
+          { title: "Argent & Patrimoine", value: "argent-patrimoine" },
+          { title: "Voyages & Évasion", value: "voyages-evasion" },
+          { title: "Loisirs & Culture", value: "loisirs-culture" },
+          { title: "Famille & Transmission", value: "famille-transmission" },
+          { title: "Numérique & Société", value: "numerique-societe" },
+          { title: "Bien-être & Psychologie", value: "bien-etre-psychologie" },
+        ],
+        layout: "radio",
+      },
       validation: (Rule) => Rule.required(),
     }),
     defineField({
-      name: 'image',
-      title: 'Image principale',
-      type: 'image',
+      name: "auteur",
+      title: "Auteur",
+      type: "reference",
+      to: [{ type: "auteur" }],
+    }),
+    defineField({
+      name: "datePublication",
+      title: "Date de publication",
+      type: "datetime",
+      initialValue: () => new Date().toISOString(),
+    }),
+    defineField({
+      name: "imagePrincipale",
+      title: "Image principale",
+      type: "image",
       options: { hotspot: true },
       fields: [
         defineField({
-          name: 'alt',
-          title: 'Texte alternatif',
-          type: 'string',
+          name: "alt",
+          title: "Texte alternatif (obligatoire)",
+          type: "string",
+          validation: (Rule) => Rule.required(),
+        }),
+        defineField({
+          name: "credit",
+          title: "Crédit photo",
+          type: "string",
         }),
       ],
     }),
     defineField({
-      name: 'resume',
-      title: 'Résumé',
-      type: 'text',
+      name: "chapeau",
+      title: "Chapeau (extrait SEO, max 160 caractères)",
+      type: "text",
       rows: 3,
+      validation: (Rule) => Rule.required().max(160),
     }),
     defineField({
-      name: 'contenu',
-      title: 'Contenu',
-      type: 'array',
+      name: "corps",
+      title: "Corps de l'article",
+      type: "array",
       of: [
         {
-          type: 'block',
+          type: "block",
           styles: [
-            { title: 'Normal', value: 'normal' },
-            { title: 'H2', value: 'h2' },
-            { title: 'H3', value: 'h3' },
-            { title: 'Citation', value: 'blockquote' },
+            { title: "Normal", value: "normal" },
+            { title: "Titre H2", value: "h2" },
+            { title: "Titre H3", value: "h3" },
+            { title: "Citation", value: "blockquote" },
+          ],
+          lists: [
+            { title: "Liste à puces", value: "bullet" },
+            { title: "Liste numérotée", value: "number" },
           ],
           marks: {
             decorators: [
-              { title: 'Gras', value: 'strong' },
-              { title: 'Italique', value: 'em' },
+              { title: "Gras", value: "strong" },
+              { title: "Italique", value: "em" },
+            ],
+            annotations: [
+              {
+                name: "link",
+                type: "object",
+                title: "Lien",
+                fields: [
+                  {
+                    name: "href",
+                    type: "url",
+                    title: "URL",
+                    validation: (Rule) =>
+                      Rule.uri({ scheme: ["http", "https", "mailto", "tel"] }),
+                  },
+                  {
+                    name: "blank",
+                    type: "boolean",
+                    title: "Ouvrir dans un nouvel onglet",
+                    initialValue: false,
+                  },
+                ],
+              },
             ],
           },
         },
-        { type: 'image', options: { hotspot: true } },
+        {
+          type: "image",
+          options: { hotspot: true },
+          fields: [
+            {
+              name: "alt",
+              type: "string",
+              title: "Texte alternatif",
+            },
+            {
+              name: "caption",
+              type: "string",
+              title: "Légende",
+            },
+          ],
+        },
       ],
     }),
     defineField({
-      name: 'categorie',
-      title: 'Catégorie',
-      type: 'string',
-      options: {
-        list: [
-          { title: 'Santé', value: 'sante' },
-          { title: 'Bien-être', value: 'bien-etre' },
-          { title: 'Famille', value: 'famille' },
-          { title: 'Loisirs', value: 'loisirs' },
-          { title: 'Société', value: 'societe' },
-        ],
-      },
+      name: "tempsLecture",
+      title: "Temps de lecture (en minutes)",
+      type: "number",
+      description: "Calculé automatiquement ou à saisir manuellement",
+      validation: (Rule) => Rule.min(1).max(60),
     }),
     defineField({
-      name: 'datePublication',
-      title: 'Date de publication',
-      type: 'datetime',
+      name: "tags",
+      title: "Tags",
+      type: "array",
+      of: [{ type: "string" }],
+      options: { layout: "tags" },
     }),
     defineField({
-      name: 'enAvant',
-      title: 'Mettre en avant',
-      type: 'boolean',
+      name: "enAvant",
+      title: "Article à la une",
+      type: "boolean",
       initialValue: false,
+    }),
+    // SEO
+    defineField({
+      name: "metaTitle",
+      title: "Meta titre (SEO)",
+      type: "string",
+      validation: (Rule) => Rule.max(60),
+    }),
+    defineField({
+      name: "metaDescription",
+      title: "Meta description (SEO)",
+      type: "text",
+      rows: 2,
+      validation: (Rule) => Rule.max(160),
+    }),
+    defineField({
+      name: "ogImage",
+      title: "Image Open Graph",
+      type: "image",
+      description: "Image de partage réseaux sociaux (1200x630px recommandé)",
     }),
   ],
   preview: {
     select: {
-      title: 'titre',
-      subtitle: 'categorie',
-      media: 'image',
+      title: "titre",
+      subtitle: "rubrique",
+      media: "imagePrincipale",
+    },
+    prepare({ title, subtitle, media }) {
+      const labels: Record<string, string> = {
+        "sante-vitalite": "Santé & Vitalité",
+        "argent-patrimoine": "Argent & Patrimoine",
+        "voyages-evasion": "Voyages & Évasion",
+        "loisirs-culture": "Loisirs & Culture",
+        "famille-transmission": "Famille & Transmission",
+        "numerique-societe": "Numérique & Société",
+        "bien-etre-psychologie": "Bien-être & Psychologie",
+      };
+      return {
+        title,
+        subtitle: subtitle ? labels[subtitle] || subtitle : "Sans rubrique",
+        media,
+      };
     },
   },
-})
+  orderings: [
+    {
+      title: "Date de publication (récent d'abord)",
+      name: "datePublicationDesc",
+      by: [{ field: "datePublication", direction: "desc" }],
+    },
+  ],
+});

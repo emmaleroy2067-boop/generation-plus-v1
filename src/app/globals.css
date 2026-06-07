@@ -2,26 +2,288 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Variables CSS — Design System Les Belles Années */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Palette principale */
+  --rouge: #D42B2B;
+  --noir: #0A0A0A;
+  --blanc-chaud: #F8F5EF;
+  --beige: #F2EBE0;
+  --gris-leger: #E8E3DC;
+  --gris-moyen: #9B968F;
+  --gris-fonce: #4A4540;
+
+  /* Couleurs rubriques */
+  --sante: #6B8F71;
+  --argent: #C8A45A;
+  --voyages: #2B5CE6;
+  --loisirs: #7B68EE;
+  --famille: #E07850;
+  --numerique: #2BBFB8;
+  --bien-etre: #C87890;
+
+  /* Typographie */
+  --font-playfair: "Playfair Display", Georgia, serif;
+  --font-bebas: "Bebas Neue", Impact, sans-serif;
+  --font-barlow: "Barlow Condensed", "Arial Narrow", sans-serif;
+
+  /* Transitions */
+  --ease-editorial: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --duration-base: 250ms;
+  --duration-slow: 450ms;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Reset et base */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Accessibilité : supprimer les animations si préférence réduite */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--blanc-chaud);
+  color: var(--noir);
+  font-family: var(--font-barlow);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+/* Skip link — accessibilité clavier */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  background: var(--rouge);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 0 0 4px 4px;
+  text-decoration: none;
+  z-index: 9999;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Focus visible — accessibilité clavier */
+:focus-visible {
+  outline: 3px solid var(--rouge);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Sélection */
+::selection {
+  background: var(--rouge);
+  color: white;
+}
+
+/* Typographie globale */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-playfair);
+  line-height: 1.15;
+}
+
+p {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+/* Composants utilitaires */
+@layer components {
+  .container-editorial {
+    @apply max-w-content mx-auto px-4 sm:px-6 lg:px-8;
+    max-width: 1280px;
   }
+
+  .grid-articles {
+    @apply grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8;
+  }
+
+  .tag-rubrique {
+    @apply inline-flex items-center px-3 py-1 font-semibold uppercase rounded-sm;
+    font-family: var(--font-barlow);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+  }
+
+  .overline-bebas {
+    font-family: var(--font-bebas);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .titre-display {
+    font-family: var(--font-playfair);
+    font-style: italic;
+  }
+
+  .ligne-rouge {
+    display: block;
+    width: 3rem;
+    height: 2px;
+    background-color: var(--rouge);
+  }
+
+  .img-hover-scale {
+    overflow: hidden;
+  }
+
+  .img-hover-scale img {
+    transition: transform 450ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .img-hover-scale:hover img {
+    transform: scale(1.05);
+  }
+
+  .btn-base {
+    @apply inline-flex items-center justify-center gap-2 font-semibold transition-all cursor-pointer select-none;
+    font-family: var(--font-barlow);
+    font-size: 0.9375rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .section-pad {
+    @apply py-16 lg:py-24;
+  }
+}
+
+/* Ticker animé */
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 35s linear infinite;
+}
+
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+}
+
+/* Barre de progression lecture */
+.reading-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: var(--rouge);
+  z-index: 1000;
+  transform-origin: left;
+  transition: width 0.1s linear;
+}
+
+/* Styles Portable Text article */
+.article-body h2 {
+  font-family: var(--font-playfair);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 700;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.article-body h3 {
+  font-family: var(--font-playfair);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+
+.article-body p {
+  margin-bottom: 1.25rem;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+
+.article-body blockquote {
+  border-left: 4px solid var(--rouge);
+  margin: 2rem 0;
+  padding: 1rem 1.5rem;
+  background: var(--beige);
+  font-family: var(--font-playfair);
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+.article-body strong {
+  font-weight: 700;
+  color: var(--noir);
+}
+
+.article-body em {
+  font-style: italic;
+}
+
+.article-body a {
+  color: var(--rouge);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.article-body a:hover {
+  text-decoration: none;
+}
+
+.article-body ul,
+.article-body ol {
+  margin: 1rem 0 1.5rem 1.5rem;
+}
+
+.article-body li {
+  margin-bottom: 0.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.article-body figure {
+  margin: 2rem 0;
+}
+
+.article-body figure img {
+  width: 100%;
+  border-radius: 4px;
+}
+
+.article-body figure figcaption {
+  font-size: 0.875rem;
+  color: var(--gris-moyen);
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+
+/* Nav blur au scroll */
+.nav-scrolled {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background-color: rgba(248, 245, 239, 0.92) !important;
+  box-shadow: 0 1px 0 rgba(10, 10, 10, 0.08);
 }
