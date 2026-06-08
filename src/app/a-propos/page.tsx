@@ -5,7 +5,7 @@ import { rubriquesListe } from "@/lib/design-system";
 
 export const metadata: Metadata = {
   title: "À propos",
-  description: "Qui sommes-nous ? La rédaction des Belles Années, notre mission et notre vision d'un magazine pour la génération 50+ épanouie.",
+  description: "Qui sommes-nous ? La rédaction de Vivace, notre mission et notre vision d'un magazine lifestyle 55+ ancré en Occitanie.",
 };
 
 export default function AProposPage() {
@@ -36,7 +36,7 @@ export default function AProposPage() {
               className="text-[#9B968F]"
               style={{ fontFamily: "var(--font-barlow)", fontSize: "1.15rem", lineHeight: "1.7" }}
             >
-              Les Belles Années est né d'une conviction simple : après 50 ans, la vie ne se termine pas. Elle commence vraiment.
+              Vivace est né d'une conviction simple : passé 55 ans, la vie se vit à pleine voix. Sans filtre, sans limite.
             </p>
           </div>
         </header>
@@ -54,17 +54,17 @@ export default function AProposPage() {
             </h2>
             <div className="article-body">
               <p>
-                Nous créons un espace éditorial de référence pour une génération qui refuse les clichés. Nos lecteurs ont 50, 60, 70 ans et plus — ils voyagent, investissent, créent, apprennent, aiment et profitent pleinement de la vie.
+                Nous créons un espace éditorial de référence pour une nouvelle génération qui refuse les clichés. Nos lecteurs sont actifs, libres et curieux — ils voyagent, investissent, créent, apprennent, aiment et profitent pleinement de la vie, ici en Occitanie et au-delà.
               </p>
               <p>
-                Notre promesse : un journalisme exigeant, chaleureux et jamais condescendant. Nous parlons à des adultes cultivés, pas à des "seniors" comme si ce mot résumait une existence.
+                Notre promesse : un journalisme exigeant, chaleureux et jamais condescendant. Nous parlons à des adultes cultivés et pleins d'énergie, jamais à des clichés.
               </p>
               <h3>Ce en quoi nous croyons</h3>
               <p>
-                L'âge est un chiffre. La vitalité, l'ouverture d'esprit et la curiosité ne connaissent pas de limite d'âge. Nous sommes là pour nourrir tout cela.
+                L'âge est un chiffre. La vitalité, l'ouverture d'esprit et la curiosité ne connaissent pas de limite. Nous sommes là pour nourrir tout cela.
               </p>
               <p>
-                Chaque article publié dans Les Belles Années répond à une seule question : est-ce que cela aide vraiment nos lecteurs à vivre mieux ?
+                Chaque article publié dans Vivace répond à une seule question : est-ce que cela aide vraiment nos lecteurs à vivre mieux, à pleine voix ?
               </p>
             </div>
           </div>
@@ -127,11 +127,11 @@ export default function AProposPage() {
               Une question, une suggestion éditoriale, un partenariat ? Notre équipe vous répond avec plaisir.
             </p>
             <a
-              href="mailto:contact@les-belles-annees.fr"
+              href="mailto:contact@vivace-magazine.fr"
               className="inline-block px-8 py-4 bg-[#D42B2B] text-white font-bold hover:bg-[#B82424] transition-colors"
               style={{ fontFamily: "var(--font-barlow)", fontSize: "0.9rem", letterSpacing: "0.06em", textTransform: "uppercase" }}
             >
-              contact@les-belles-annees.fr
+              contact@vivace-magazine.fr
             </a>
           </div>
         </section>

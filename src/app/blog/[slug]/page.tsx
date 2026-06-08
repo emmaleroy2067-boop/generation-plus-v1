@@ -50,11 +50,13 @@ export default function ArticlePage({ params }: ArticlePageProps) {
     .filter((a) => a.rubrique === article.rubrique && a._id !== article._id)
     .slice(0, 3);
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://les-belles-annees.fr";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://vivace-magazine.fr";
   const articleUrl = `${siteUrl}/blog/${article.slug.current}`;
   const nomRubrique = nomRubriques[article.rubrique as keyof typeof nomRubriques] || article.rubrique;
 
-  const dateFormatee = new Date(article.datePublication).toLocaleDateString("fr-FR", {
+  const estMisAJour = !!article.dateModification && new Date(article.dateModification) > new Date(article.datePublication);
+  const dateAffichee = estMisAJour ? article.dateModification! : article.datePublication;
+  const dateFormatee = new Date(dateAffichee).toLocaleDateString("fr-FR", {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -68,12 +70,13 @@ export default function ArticlePage({ params }: ArticlePageProps) {
     description: article.chapeau,
     image: article.imagePrincipale.url,
     datePublished: article.datePublication,
+    ...(article.dateModification ? { dateModified: article.dateModification } : {}),
     author: article.auteur
       ? { "@type": "Person", name: article.auteur.nomComplet }
-      : { "@type": "Organization", name: "Les Belles Années" },
+      : { "@type": "Organization", name: "Vivace" },
     publisher: {
       "@type": "Organization",
-      name: "Les Belles Années",
+      name: "Vivace",
       url: siteUrl,
     },
     url: articleUrl,
@@ -178,7 +181,7 @@ export default function ArticlePage({ params }: ArticlePageProps) {
                 className="flex items-center gap-3 text-[#9B968F] ml-auto"
                 style={{ fontFamily: "var(--font-barlow)", fontSize: "0.85rem" }}
               >
-                <time dateTime={article.datePublication}>{dateFormatee}</time>
+                <time dateTime={dateAffichee}>{estMisAJour ? `Mis à jour le ${dateFormatee}` : dateFormatee}</time>
                 <span aria-hidden="true">&middot;</span>
                 <span>{article.tempsLecture} min de lecture</span>
               </div>
@@ -202,7 +205,7 @@ export default function ArticlePage({ params }: ArticlePageProps) {
               <h3>Conseils pratiques</h3>
               <p>
                 Retrouvez prochainement nos conseils détaillés, les démarches à suivre et les ressources
-                complémentaires sélectionnées par la rédaction des Belles Années.
+                complémentaires sélectionnées par la rédaction de Vivace.
               </p>
             </div>
 

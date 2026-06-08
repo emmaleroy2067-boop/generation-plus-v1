@@ -4,15 +4,15 @@ import { visionTool } from "@sanity/vision";
 import { schemaTypes } from "./schemas";
 
 export default defineConfig({
-  name: "les-belles-annees",
-  title: "Les Belles Années",
+  name: "vivace",
+  title: "Vivace",
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!,
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || "production",
   plugins: [
     structureTool({
       structure: (S) =>
         S.list()
-          .title("Les Belles Années")
+          .title("Vivace")
           .items([
             // Articles groupés par rubrique
             S.listItem()

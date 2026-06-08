@@ -7,7 +7,7 @@ import { nomRubriques } from "@/lib/design-system";
 
 export const metadata: Metadata = {
   title: "Blog — Tous les articles",
-  description: "Santé, voyages, patrimoine, bien-être... Retrouvez tous nos articles pour la génération 50+ active et connectée.",
+  description: "Santé, voyages, patrimoine, bien-être... Tous nos articles pour la nouvelle génération 55+ en Occitanie. Bien vivre après 55 ans.",
 };
 
 const ARTICLES_PAR_PAGE = 9;

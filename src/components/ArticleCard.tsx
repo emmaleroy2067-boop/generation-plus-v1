@@ -21,7 +21,10 @@ function formatDate(iso: string) {
 }
 
 export function ArticleCard({ article, variant = "standard", priority = false }: ArticleCardProps) {
-  const { titre, slug, rubrique, datePublication, chapeau, tempsLecture, imagePrincipale, auteur } = article;
+  const { titre, slug, rubrique, datePublication, dateModification, chapeau, tempsLecture, imagePrincipale, auteur } = article;
+
+  const estMisAJour = !!dateModification && new Date(dateModification) > new Date(datePublication);
+  const dateAffichee = estMisAJour ? dateModification! : datePublication;
 
   // Variante principale — grande carte hero
   if (variant === "main") {
@@ -61,7 +64,7 @@ export function ArticleCard({ article, variant = "standard", priority = false }:
             <div className="flex items-center gap-4 text-[#F8F5EF]/60" style={{ fontFamily: "var(--font-barlow)", fontSize: "0.85rem" }}>
               {auteur && <span>{auteur.nomComplet}</span>}
               {auteur && <span aria-hidden="true">·</span>}
-              <time dateTime={datePublication}>{formatDate(datePublication)}</time>
+              <time dateTime={dateAffichee}>{estMisAJour ? `Mis à jour le ${formatDate(dateAffichee)}` : formatDate(dateAffichee)}</time>
               <span aria-hidden="true">·</span>
               <span>{tempsLecture} min de lecture</span>
             </div>
@@ -142,7 +145,7 @@ export function ArticleCard({ article, variant = "standard", priority = false }:
             {auteur && <span>{auteur.nomComplet}</span>}
           </div>
           <div className="flex items-center gap-2">
-            <time dateTime={datePublication}>{formatDate(datePublication)}</time>
+            <time dateTime={dateAffichee}>{estMisAJour ? `Mis à jour le ${formatDate(dateAffichee)}` : formatDate(dateAffichee)}</time>
             <span aria-hidden="true">·</span>
             <span>{tempsLecture} min</span>
           </div>

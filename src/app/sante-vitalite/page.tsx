@@ -3,7 +3,7 @@ import { PageRubrique } from "@/components/PageRubrique";
 
 export const metadata: Metadata = {
   title: "Santé & Vitalité",
-  description: "Conseils santé, nutrition, activité physique et prévention pour les 50+ : restez en forme et en pleine vitalité.",
+  description: "Conseils santé, nutrition, activité physique et prévention pour les 55+ : restez en forme et en pleine vitalité.",
 };
 
 export default function SanteVitaliePage() {

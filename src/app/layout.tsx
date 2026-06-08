@@ -25,25 +25,33 @@ const barlow = Barlow_Condensed({
 
 export const metadata: Metadata = {
   title: {
-    default: "Les Belles Années — Le magazine de la génération épanouie",
-    template: "%s | Les Belles Années",
+    default: "Vivace — La vie, à pleine voix.",
+    template: "%s — Vivace, la vie à pleine voix",
   },
   description:
-    "Santé, voyages, culture, patrimoine, bien-être : le magazine digital pour les 50+ actifs, cultivés et connectés. Vivez pleinement chaque jour.",
-  keywords: ["silver économie", "retraite active", "senior", "50+", "magazine", "santé", "voyages", "patrimoine"],
-  authors: [{ name: "Les Belles Années" }],
-  creator: "Les Belles Années",
+    "Le magazine lifestyle 55+ en Occitanie. Bien vivre après 55 ans : activités, voyages, culture, patrimoine, bien-être. La vie, à pleine voix.",
+  keywords: [
+    "activités 55+ Occitanie",
+    "bien vivre après 55 ans",
+    "loisirs Montpellier Toulouse Nîmes",
+    "silver économie Sud de France",
+    "magazine lifestyle 55+ Occitanie",
+    "nouvelle génération",
+    "vie épanouie",
+  ],
+  authors: [{ name: "Vivace" }],
+  creator: "Vivace",
   openGraph: {
     type: "website",
     locale: "fr_FR",
-    siteName: "Les Belles Années",
-    title: "Les Belles Années — Le magazine de la génération épanouie",
-    description: "Santé, voyages, culture, patrimoine, bien-être : le magazine digital pour les 50+ actifs.",
+    siteName: "Vivace",
+    title: "Vivace — La vie, à pleine voix.",
+    description: "Le magazine lifestyle 55+ en Occitanie. Bien vivre après 55 ans, à pleine voix.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Les Belles Années",
-    description: "Le magazine de la génération épanouie",
+    title: "Vivace — La vie, à pleine voix.",
+    description: "Le magazine lifestyle 55+ en Occitanie.",
   },
   robots: {
     index: true,

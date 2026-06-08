@@ -56,23 +56,25 @@ export function Nav() {
           <Link
             href="/"
             className="flex flex-col leading-none"
-            aria-label="Les Belles Années — Retour à l'accueil"
+            aria-label="Vivace — Retour à l'accueil"
           >
             <span
-              className="text-[#D42B2B] font-bold tracking-tight"
               style={{
-                fontFamily: "var(--font-bebas)",
-                fontSize: "1.5rem",
-                letterSpacing: "0.06em",
+                fontFamily: "var(--font-playfair)",
+                fontSize: "1.85rem",
+                fontStyle: "italic",
+                fontWeight: 700,
+                lineHeight: 1,
               }}
             >
-              Les Belles Années
+              <span style={{ color: "#D42B2B" }}>V</span>
+              <span style={{ color: "#0A0A0A" }}>ivace</span>
             </span>
             <span
-              className="text-[#9B968F] hidden sm:block"
-              style={{ fontFamily: "var(--font-barlow)", fontSize: "0.7rem", letterSpacing: "0.1em" }}
+              className="hidden sm:block"
+              style={{ fontFamily: "var(--font-barlow)", fontSize: "0.7rem", fontWeight: 300, letterSpacing: "2px", color: "#6B6357", marginTop: "2px" }}
             >
-              Le magazine de la génération épanouie
+              La vie, à pleine voix.
             </span>
           </Link>
 

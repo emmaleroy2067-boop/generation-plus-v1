@@ -21,16 +21,23 @@ export function Footer() {
         {/* Colonne brand */}
         <div className="lg:col-span-1">
           <p
-            className="text-[#D42B2B] font-bold mb-3"
-            style={{ fontFamily: "var(--font-bebas)", fontSize: "1.5rem", letterSpacing: "0.06em" }}
+            className="mb-1"
+            style={{ fontFamily: "var(--font-playfair)", fontSize: "1.75rem", fontStyle: "italic", fontWeight: 700, lineHeight: 1 }}
           >
-            Les Belles Années
+            <span style={{ color: "#D42B2B" }}>V</span>
+            <span style={{ color: "#F8F5EF" }}>ivace</span>
+          </p>
+          <p
+            className="mb-5"
+            style={{ fontFamily: "var(--font-barlow)", fontSize: "0.8rem", fontWeight: 300, letterSpacing: "2px", color: "#6B6357" }}
+          >
+            La vie, à pleine voix.
           </p>
           <p
             className="text-[#9B968F] mb-6 leading-relaxed"
             style={{ fontFamily: "var(--font-barlow)", fontSize: "0.95rem" }}
           >
-            Le magazine digital de référence pour la génération 50+ active, cultivée et connectée.
+            Le magazine lifestyle de la nouvelle génération 55+ en Occitanie. Active, libre, épanouie.
           </p>
           {/* Réseaux sociaux */}
           <div className="flex gap-4">
@@ -38,7 +45,7 @@ export function Footer() {
               href="https://facebook.com"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Les Belles Années sur Facebook"
+              aria-label="Vivace sur Facebook"
               className="w-9 h-9 flex items-center justify-center border border-[#4A4540] text-[#9B968F] hover:border-[#D42B2B] hover:text-[#D42B2B] transition-colors"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -49,7 +56,7 @@ export function Footer() {
               href="https://instagram.com"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Les Belles Années sur Instagram"
+              aria-label="Vivace sur Instagram"
               className="w-9 h-9 flex items-center justify-center border border-[#4A4540] text-[#9B968F] hover:border-[#D42B2B] hover:text-[#D42B2B] transition-colors"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -62,7 +69,7 @@ export function Footer() {
               href="https://linkedin.com"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Les Belles Années sur LinkedIn"
+              aria-label="Vivace sur LinkedIn"
               className="w-9 h-9 flex items-center justify-center border border-[#4A4540] text-[#9B968F] hover:border-[#D42B2B] hover:text-[#D42B2B] transition-colors"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -133,11 +140,11 @@ export function Footer() {
           </h3>
           <address className="not-italic space-y-2">
             <a
-              href="mailto:contact@les-belles-annees.fr"
+              href="mailto:contact@vivace-magazine.fr"
               className="block text-[#9B968F] hover:text-[#D42B2B] transition-colors"
               style={{ fontFamily: "var(--font-barlow)", fontSize: "0.95rem" }}
             >
-              contact@les-belles-annees.fr
+              contact@vivace-magazine.fr
             </a>
           </address>
           {/* Mini newsletter */}
@@ -169,7 +176,7 @@ export function Footer() {
             className="text-[#4A4540]"
             style={{ fontFamily: "var(--font-barlow)", fontSize: "0.8rem" }}
           >
-            &copy; {annee} Les Belles Années. Tous droits réservés.
+            &copy; {annee} Vivace. Tous droits réservés.
           </p>
           <nav aria-label="Liens légaux">
             <ul className="flex gap-5">

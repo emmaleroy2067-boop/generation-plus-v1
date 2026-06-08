@@ -44,8 +44,33 @@ export const activite = defineType({
     }),
     defineField({
       name: "departement",
-      title: "Département",
+      title: "Département (Occitanie)",
       type: "string",
+      options: {
+        list: [
+          { title: "Hérault", value: "Hérault" },
+          { title: "Gard", value: "Gard" },
+          { title: "Haute-Garonne", value: "Haute-Garonne" },
+          { title: "Aude", value: "Aude" },
+          { title: "Pyrénées-Orientales", value: "Pyrénées-Orientales" },
+          { title: "Lozère", value: "Lozère" },
+          { title: "Aveyron", value: "Aveyron" },
+          { title: "Lot", value: "Lot" },
+          { title: "Tarn", value: "Tarn" },
+          { title: "Tarn-et-Garonne", value: "Tarn-et-Garonne" },
+          { title: "Ariège", value: "Ariège" },
+          { title: "Gers", value: "Gers" },
+          { title: "Hautes-Pyrénées", value: "Hautes-Pyrénées" },
+        ],
+        layout: "dropdown",
+      },
+    }),
+    defineField({
+      name: "region",
+      title: "Région",
+      type: "string",
+      initialValue: "Occitanie",
+      readOnly: true,
     }),
     defineField({
       name: "duree",
@@ -87,9 +112,21 @@ export const activite = defineType({
       fields: [
         defineField({
           name: "alt",
-          title: "Texte alternatif",
+          title: "Texte alternatif (obligatoire)",
           type: "string",
-          validation: (Rule) => Rule.required(),
+          description:
+            "Décrivez la scène précisément. Évitez les termes senior, retraité, âgé. Ex : « Groupe en randonnée dans les Cévennes sous le soleil ».",
+          validation: (Rule) =>
+            Rule.required()
+              .min(20)
+              .warning("Décrivez la scène en au moins 20 caractères, sans terme générique.")
+              .custom((value?: string) => {
+                if (!value) return true;
+                const interdits = ["senior", "retraité", "retraite", "âgé", "personne âgée", "troisième âge"];
+                const v = value.toLowerCase();
+                const trouve = interdits.find((mot) => v.includes(mot));
+                return trouve ? `Évitez le terme « ${trouve} » : décrivez plutôt la scène.` : true;
+              }),
         }),
       ],
     }),

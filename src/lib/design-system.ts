@@ -1,4 +1,4 @@
-// Design System — Les Belles Années
+// Design System — Vivace
 // Tokens centralisés : couleurs, typographie, espacements, breakpoints
 
 export const couleurs = {
@@ -9,6 +9,7 @@ export const couleurs = {
   grisLeger: "#E8E3DC",
   grisMoyen: "#9B968F",
   grisFonce: "#4A4540",
+  taupe: "#6B6357", // baseline / éléments secondaires
 } as const;
 
 export const couleursRubriques: Record<string, string> = {
@@ -67,7 +68,7 @@ export const typographie = {
   headingLg: "clamp(1.5rem, 2.5vw, 2rem)",
   headingMd: "clamp(1.25rem, 2vw, 1.5rem)",
   headingSm: "1.125rem",
-  // Corps (minimum 16px pour accessibilité 50+)
+  // Corps (minimum 17px pour accessibilité 55+)
   bodyLg: "1.125rem",
   bodyMd: "1rem",
   bodySm: "0.9375rem",

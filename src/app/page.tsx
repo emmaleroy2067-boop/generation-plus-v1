@@ -9,27 +9,32 @@ import { articlesMock, activitesMock } from "@/lib/mock-data";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Les Belles Années — Le magazine de la génération épanouie",
-  description: "Santé, voyages, culture, patrimoine, bien-être : le magazine digital pour les 50+ actifs, cultivés et connectés.",
+  title: "Vivace — La vie, à pleine voix.",
+  description: "Le magazine lifestyle 55+ en Occitanie. Activités, voyages, culture, patrimoine, bien-être : bien vivre après 55 ans, à pleine voix.",
   openGraph: {
-    title: "Les Belles Années — Le magazine de la génération épanouie",
-    description: "Le magazine digital de référence pour la génération 50+.",
+    title: "Vivace — La vie, à pleine voix.",
+    description: "Le magazine lifestyle 55+ en Occitanie.",
     type: "website",
   },
 };
 
-// JSON-LD WebSite
+// JSON-LD Magazine
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: "Les Belles Années",
-  description: "Le magazine de la génération épanouie — 50+ actifs, cultivés et connectés",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://les-belles-annees.fr",
+  "@type": "Magazine",
+  name: "Vivace",
+  description: "La vie, à pleine voix. Le magazine lifestyle 55+ en Occitanie.",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://vivace-magazine.fr",
+  inLanguage: "fr-FR",
+  areaServed: {
+    "@type": "AdministrativeArea",
+    name: "Occitanie, France",
+  },
   potentialAction: {
     "@type": "SearchAction",
     target: {
       "@type": "EntryPoint",
-      urlTemplate: `${process.env.NEXT_PUBLIC_SITE_URL || "https://les-belles-annees.fr"}/blog?q={search_term_string}`,
+      urlTemplate: `${process.env.NEXT_PUBLIC_SITE_URL || "https://vivace-magazine.fr"}/blog?q={search_term_string}`,
     },
     "query-input": "required name=search_term_string",
   },
@@ -119,13 +124,13 @@ export default function HomePage() {
               lineHeight: "1.3",
             }}
           >
-            "Après 50 ans, la vie ne se termine pas. Elle commence vraiment."
+            "La vie, à pleine voix. Sans filtre, sans limite."
           </blockquote>
           <p
             className="text-[#9B968F] mt-6"
             style={{ fontFamily: "var(--font-barlow)", fontSize: "1rem" }}
           >
-            La rédaction des Belles Années
+            La rédaction de Vivace
           </p>
         </div>
       </section>
@@ -143,13 +148,13 @@ export default function HomePage() {
                 id="activites-titre"
                 style={{ fontFamily: "var(--font-playfair)", fontSize: "clamp(1.75rem, 3vw, 2.5rem)", fontStyle: "italic" }}
               >
-                Activités à découvrir
+                Activités en Occitanie
               </h2>
               <p
                 className="text-[#9B968F] mt-2"
                 style={{ fontFamily: "var(--font-barlow)", fontSize: "1rem" }}
               >
-                Randonnées, ateliers, formations... Bougez près de chez vous.
+                Randonnées, ateliers, rencontres... Vivez fort, près de chez vous.
               </p>
             </div>
             <Link

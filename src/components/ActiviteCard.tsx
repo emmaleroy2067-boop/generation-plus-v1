@@ -9,7 +9,7 @@ interface ActiviteCardProps {
 }
 
 export function ActiviteCard({ activite }: ActiviteCardProps) {
-  const { nom, slug, categorie, ville, departement, duree, difficulte, nombrePlaces, description, prix, image } = activite;
+  const { nom, slug, categorie, ville, departement, region, duree, difficulte, nombrePlaces, description, prix, image } = activite;
 
   const badgeDifficulte = difficulte ? difficulteLabels[difficulte] : null;
   const couleurDifficulte = difficulte ? difficulteColors[difficulte] : "#9B968F";
@@ -27,6 +27,14 @@ export function ActiviteCard({ activite }: ActiviteCardProps) {
         />
         {/* Badges superposés */}
         <div className="absolute top-3 left-3 flex gap-2 flex-wrap">
+          {region === "Occitanie" && (
+            <span
+              className="px-3 py-1 bg-[#D42B2B] text-white text-xs font-bold uppercase tracking-wider"
+              style={{ fontFamily: "var(--font-barlow)", letterSpacing: "0.08em" }}
+            >
+              Occitanie
+            </span>
+          )}
           {badgeDifficulte && (
             <span
               className="px-3 py-1 text-white text-xs font-bold uppercase tracking-wider"
@@ -90,7 +98,7 @@ export function ActiviteCard({ activite }: ActiviteCardProps) {
               <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
               <circle cx="12" cy="10" r="3" />
             </svg>
-            {ville}{departement ? ` (${departement.slice(0, 2)})` : ""}
+            {ville}{departement ? ` — ${departement}` : ""}
           </span>
 
           {/* Durée */}

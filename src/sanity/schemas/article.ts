@@ -49,6 +49,12 @@ export const article = defineType({
       initialValue: () => new Date().toISOString(),
     }),
     defineField({
+      name: "dateModification",
+      title: "Date de dernière mise à jour",
+      type: "datetime",
+      description: "Si renseignée et plus récente que la publication, affichée comme « Mis à jour le… »",
+    }),
+    defineField({
       name: "imagePrincipale",
       title: "Image principale",
       type: "image",
@@ -58,7 +64,19 @@ export const article = defineType({
           name: "alt",
           title: "Texte alternatif (obligatoire)",
           type: "string",
-          validation: (Rule) => Rule.required(),
+          description:
+            "Décrivez la scène précisément. Évitez les termes senior, retraité, âgé. Ex : « Femme aux cheveux argentés riant en terrasse à Montpellier ».",
+          validation: (Rule) =>
+            Rule.required()
+              .min(20)
+              .warning("Décrivez la scène en au moins 20 caractères, sans terme générique.")
+              .custom((value?: string) => {
+                if (!value) return true;
+                const interdits = ["senior", "retraité", "retraite", "âgé", "personne âgée", "troisième âge"];
+                const v = value.toLowerCase();
+                const trouve = interdits.find((mot) => v.includes(mot));
+                return trouve ? `Évitez le terme « ${trouve} » : décrivez plutôt la scène.` : true;
+              }),
         }),
         defineField({
           name: "credit",
