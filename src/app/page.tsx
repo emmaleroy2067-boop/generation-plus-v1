@@ -6,13 +6,14 @@ import { ActiviteCard } from "@/components/ActiviteCard";
 import { NewsletterBlock } from "@/components/NewsletterBlock";
 import { Ticker } from "@/components/Ticker";
 import { articlesMock, activitesMock } from "@/lib/mock-data";
+import { SITE_NAME, SITE_BASELINE, SITE_URL } from "@/lib/constants";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Vivace — La vie, à pleine voix.",
-  description: "Le magazine lifestyle 55+ en Occitanie. Activités, voyages, culture, patrimoine, bien-être : bien vivre après 55 ans, à pleine voix.",
+  title: `${SITE_NAME} — ${SITE_BASELINE}`,
+  description: "Le magazine lifestyle 55+ en Occitanie. Activités, voyages, culture, patrimoine, bien-être : bien vivre après 55 ans, santé, vitalité & art de vivre.",
   openGraph: {
-    title: "Vivace — La vie, à pleine voix.",
+    title: `${SITE_NAME} — ${SITE_BASELINE}`,
     description: "Le magazine lifestyle 55+ en Occitanie.",
     type: "website",
   },
@@ -22,9 +23,9 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Magazine",
-  name: "Vivace",
-  description: "La vie, à pleine voix. Le magazine lifestyle 55+ en Occitanie.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://vivace-magazine.fr",
+  name: SITE_NAME,
+  description: `${SITE_BASELINE} Le magazine lifestyle 55+ en Occitanie.`,
+  url: process.env.NEXT_PUBLIC_SITE_URL || SITE_URL,
   inLanguage: "fr-FR",
   areaServed: {
     "@type": "AdministrativeArea",
@@ -34,7 +35,7 @@ const jsonLd = {
     "@type": "SearchAction",
     target: {
       "@type": "EntryPoint",
-      urlTemplate: `${process.env.NEXT_PUBLIC_SITE_URL || "https://vivace-magazine.fr"}/blog?q={search_term_string}`,
+      urlTemplate: `${process.env.NEXT_PUBLIC_SITE_URL || SITE_URL}/blog?q={search_term_string}`,
     },
     "query-input": "required name=search_term_string",
   },
@@ -124,13 +125,13 @@ export default function HomePage() {
               lineHeight: "1.3",
             }}
           >
-            "La vie, à pleine voix. Sans filtre, sans limite."
+            {`"${SITE_BASELINE} Sans filtre, sans limite."`}
           </blockquote>
           <p
             className="text-[#9B968F] mt-6"
             style={{ fontFamily: "var(--font-barlow)", fontSize: "1rem" }}
           >
-            La rédaction de Vivace
+            La rédaction de {SITE_NAME}
           </p>
         </div>
       </section>

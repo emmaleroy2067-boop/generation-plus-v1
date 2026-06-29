@@ -2,17 +2,18 @@ import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
 import { visionTool } from "@sanity/vision";
 import { schemaTypes } from "./schemas";
+import { SITE_NAME } from "../lib/constants";
 
 export default defineConfig({
-  name: "vivace",
-  title: "Vivace",
+  name: "generation-plus",
+  title: SITE_NAME,
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!,
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || "production",
   plugins: [
     structureTool({
       structure: (S) =>
         S.list()
-          .title("Vivace")
+          .title(SITE_NAME)
           .items([
             // Articles groupés par rubrique
             S.listItem()

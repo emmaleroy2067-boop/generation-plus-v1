@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { NewsletterBlock } from "@/components/NewsletterBlock";
 import { rubriquesListe } from "@/lib/design-system";
+import { SITE_NAME, SITE_EMAIL } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "À propos",
-  description: "Qui sommes-nous ? La rédaction de Vivace, notre mission et notre vision d'un magazine lifestyle 55+ ancré en Occitanie.",
+  description: `Qui sommes-nous ? La rédaction de ${SITE_NAME}, notre mission et notre vision d'un magazine lifestyle 55+ ancré en Occitanie.`,
 };
 
 export default function AProposPage() {
@@ -36,7 +37,7 @@ export default function AProposPage() {
               className="text-[#9B968F]"
               style={{ fontFamily: "var(--font-barlow)", fontSize: "1.15rem", lineHeight: "1.7" }}
             >
-              Vivace est né d'une conviction simple : passé 55 ans, la vie se vit à pleine voix. Sans filtre, sans limite.
+              {SITE_NAME} est né d'une conviction simple : passé 55 ans, la vie se vit pleinement — santé, vitalité & art de vivre. Sans filtre, sans limite.
             </p>
           </div>
         </header>
@@ -64,7 +65,7 @@ export default function AProposPage() {
                 L'âge est un chiffre. La vitalité, l'ouverture d'esprit et la curiosité ne connaissent pas de limite. Nous sommes là pour nourrir tout cela.
               </p>
               <p>
-                Chaque article publié dans Vivace répond à une seule question : est-ce que cela aide vraiment nos lecteurs à vivre mieux, à pleine voix ?
+                Chaque article publié dans {SITE_NAME} répond à une seule question : est-ce que cela aide vraiment nos lecteurs à vivre mieux, avec plus de vitalité ?
               </p>
             </div>
           </div>
@@ -127,11 +128,11 @@ export default function AProposPage() {
               Une question, une suggestion éditoriale, un partenariat ? Notre équipe vous répond avec plaisir.
             </p>
             <a
-              href="mailto:contact@vivace-magazine.fr"
+              href={`mailto:${SITE_EMAIL}`}
               className="inline-block px-8 py-4 bg-[#D42B2B] text-white font-bold hover:bg-[#B82424] transition-colors"
               style={{ fontFamily: "var(--font-barlow)", fontSize: "0.9rem", letterSpacing: "0.06em", textTransform: "uppercase" }}
             >
-              contact@vivace-magazine.fr
+              {SITE_EMAIL}
             </a>
           </div>
         </section>

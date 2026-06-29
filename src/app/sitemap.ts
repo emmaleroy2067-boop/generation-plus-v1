@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 import { articlesMock, activitesMock } from "@/lib/mock-data";
 import { rubriquesListe } from "@/lib/design-system";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://vivace-magazine.fr";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://generation-plus.fr";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pagesStatiques: MetadataRoute.Sitemap = [

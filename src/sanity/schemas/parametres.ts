@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { SITE_NAME, SITE_BASELINE } from "../../lib/constants";
 
 // Singleton — paramètres globaux du site
 export const parametres = defineType({
@@ -11,14 +12,14 @@ export const parametres = defineType({
       title: "Nom du site",
       type: "string",
       validation: (Rule) => Rule.required(),
-      initialValue: "Vivace",
+      initialValue: SITE_NAME,
     }),
     defineField({
       name: "baseline",
       title: "Baseline",
       type: "string",
       validation: (Rule) => Rule.max(120),
-      initialValue: "La vie, à pleine voix.",
+      initialValue: SITE_BASELINE,
     }),
     defineField({
       name: "logo",
@@ -30,7 +31,7 @@ export const parametres = defineType({
           name: "alt",
           title: "Texte alternatif",
           type: "string",
-          initialValue: "Vivace",
+          initialValue: SITE_NAME,
         }),
       ],
     }),

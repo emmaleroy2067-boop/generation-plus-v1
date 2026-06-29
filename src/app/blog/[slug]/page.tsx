@@ -10,6 +10,7 @@ import { RelatedArticles } from "@/components/RelatedArticles";
 import { NewsletterBlock } from "@/components/NewsletterBlock";
 import { articlesMock } from "@/lib/mock-data";
 import { nomRubriques } from "@/lib/design-system";
+import { SITE_NAME, SITE_URL } from "@/lib/constants";
 
 interface ArticlePageProps {
   params: { slug: string };
@@ -50,7 +51,7 @@ export default function ArticlePage({ params }: ArticlePageProps) {
     .filter((a) => a.rubrique === article.rubrique && a._id !== article._id)
     .slice(0, 3);
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://vivace-magazine.fr";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || SITE_URL;
   const articleUrl = `${siteUrl}/blog/${article.slug.current}`;
   const nomRubrique = nomRubriques[article.rubrique as keyof typeof nomRubriques] || article.rubrique;
 
@@ -73,10 +74,10 @@ export default function ArticlePage({ params }: ArticlePageProps) {
     ...(article.dateModification ? { dateModified: article.dateModification } : {}),
     author: article.auteur
       ? { "@type": "Person", name: article.auteur.nomComplet }
-      : { "@type": "Organization", name: "Vivace" },
+      : { "@type": "Organization", name: SITE_NAME },
     publisher: {
       "@type": "Organization",
-      name: "Vivace",
+      name: SITE_NAME,
       url: siteUrl,
     },
     url: articleUrl,
@@ -205,7 +206,7 @@ export default function ArticlePage({ params }: ArticlePageProps) {
               <h3>Conseils pratiques</h3>
               <p>
                 Retrouvez prochainement nos conseils détaillés, les démarches à suivre et les ressources
-                complémentaires sélectionnées par la rédaction de Vivace.
+                complémentaires sélectionnées par la rédaction de {SITE_NAME}.
               </p>
             </div>
 

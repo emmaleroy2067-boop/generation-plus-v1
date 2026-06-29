@@ -1,4 +1,4 @@
-// Design System — Vivace
+// Design System — Génération+
 // Tokens centralisés : couleurs, typographie, espacements, breakpoints
 
 export const couleurs = {

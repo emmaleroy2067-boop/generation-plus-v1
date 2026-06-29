@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { rubriquesListe } from "@/lib/design-system";
+import { SITE_NAME, SITE_BASELINE } from "@/lib/constants";
 
 const liens = rubriquesListe.map((r) => ({
   href: `/${r.slug}`,
@@ -56,7 +57,7 @@ export function Nav() {
           <Link
             href="/"
             className="flex flex-col leading-none"
-            aria-label="Vivace — Retour à l'accueil"
+            aria-label={`${SITE_NAME} — Retour à l'accueil`}
           >
             <span
               style={{
@@ -67,14 +68,14 @@ export function Nav() {
                 lineHeight: 1,
               }}
             >
-              <span style={{ color: "#D42B2B" }}>V</span>
-              <span style={{ color: "#0A0A0A" }}>ivace</span>
+              <span style={{ color: "#D42B2B" }}>{SITE_NAME.charAt(0)}</span>
+              <span style={{ color: "#0A0A0A" }}>{SITE_NAME.slice(1)}</span>
             </span>
             <span
               className="hidden sm:block"
               style={{ fontFamily: "var(--font-barlow)", fontSize: "0.7rem", fontWeight: 300, letterSpacing: "2px", color: "#6B6357", marginTop: "2px" }}
             >
-              La vie, à pleine voix.
+              {SITE_BASELINE}
             </span>
           </Link>
 

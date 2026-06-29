@@ -231,5 +231,5 @@ export const tickerItems = [
   "Famille & Transmission",
   "Numérique & Société",
   "Bien-être & Psychologie",
-  "La vie, à pleine voix",
+  "Art de vivre",
 ];

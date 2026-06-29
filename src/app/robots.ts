@@ -1,6 +1,6 @@
 import { MetadataRoute } from "next";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://vivace-magazine.fr";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://generation-plus.fr";
 
 export default function robots(): MetadataRoute.Robots {
   return {

@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { rubriquesListe } from "@/lib/design-system";
+import { SITE_NAME, SITE_BASELINE, SITE_EMAIL } from "@/lib/constants";
 
 const annee = new Date().getFullYear();
 
@@ -24,14 +25,14 @@ export function Footer() {
             className="mb-1"
             style={{ fontFamily: "var(--font-playfair)", fontSize: "1.75rem", fontStyle: "italic", fontWeight: 700, lineHeight: 1 }}
           >
-            <span style={{ color: "#D42B2B" }}>V</span>
-            <span style={{ color: "#F8F5EF" }}>ivace</span>
+            <span style={{ color: "#D42B2B" }}>{SITE_NAME.charAt(0)}</span>
+            <span style={{ color: "#F8F5EF" }}>{SITE_NAME.slice(1)}</span>
           </p>
           <p
             className="mb-5"
             style={{ fontFamily: "var(--font-barlow)", fontSize: "0.8rem", fontWeight: 300, letterSpacing: "2px", color: "#6B6357" }}
           >
-            La vie, à pleine voix.
+            {SITE_BASELINE}
           </p>
           <p
             className="text-[#9B968F] mb-6 leading-relaxed"
@@ -45,7 +46,7 @@ export function Footer() {
               href="https://facebook.com"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Vivace sur Facebook"
+              aria-label={`${SITE_NAME} sur Facebook`}
               className="w-9 h-9 flex items-center justify-center border border-[#4A4540] text-[#9B968F] hover:border-[#D42B2B] hover:text-[#D42B2B] transition-colors"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -56,7 +57,7 @@ export function Footer() {
               href="https://instagram.com"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Vivace sur Instagram"
+              aria-label={`${SITE_NAME} sur Instagram`}
               className="w-9 h-9 flex items-center justify-center border border-[#4A4540] text-[#9B968F] hover:border-[#D42B2B] hover:text-[#D42B2B] transition-colors"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -69,7 +70,7 @@ export function Footer() {
               href="https://linkedin.com"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Vivace sur LinkedIn"
+              aria-label={`${SITE_NAME} sur LinkedIn`}
               className="w-9 h-9 flex items-center justify-center border border-[#4A4540] text-[#9B968F] hover:border-[#D42B2B] hover:text-[#D42B2B] transition-colors"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -140,11 +141,11 @@ export function Footer() {
           </h3>
           <address className="not-italic space-y-2">
             <a
-              href="mailto:contact@vivace-magazine.fr"
+              href={`mailto:${SITE_EMAIL}`}
               className="block text-[#9B968F] hover:text-[#D42B2B] transition-colors"
               style={{ fontFamily: "var(--font-barlow)", fontSize: "0.95rem" }}
             >
-              contact@vivace-magazine.fr
+              {SITE_EMAIL}
             </a>
           </address>
           {/* Mini newsletter */}
@@ -176,7 +177,7 @@ export function Footer() {
             className="text-[#4A4540]"
             style={{ fontFamily: "var(--font-barlow)", fontSize: "0.8rem" }}
           >
-            &copy; {annee} Vivace. Tous droits réservés.
+            &copy; {annee} {SITE_NAME}. Tous droits réservés.
           </p>
           <nav aria-label="Liens légaux">
             <ul className="flex gap-5">
