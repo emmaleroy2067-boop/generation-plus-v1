@@ -18,7 +18,7 @@ export const previewClient = createClient({
   dataset,
   apiVersion,
   useCdn: false,
-  token: process.env.SANITY_API_READ_TOKEN,
+  token: process.env.SANITY_API_TOKEN,
 });
 
 // Fonction utilitaire pour choisir le bon client
