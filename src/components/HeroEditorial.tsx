@@ -9,7 +9,7 @@ interface HeroEditorialProps {
 }
 
 export function HeroEditorial({ article }: HeroEditorialProps) {
-  const { titre, slug, rubrique, datePublication, chapeau, tempsLecture, imagePrincipale, auteur } = article;
+  const { titre, slug, rubrique, datePublication, chapeau, tempsLecture, auteur } = article;
 
   const dateFormatee = new Date(datePublication).toLocaleDateString("fr-FR", {
     day: "numeric",
@@ -26,12 +26,12 @@ export function HeroEditorial({ article }: HeroEditorialProps) {
       {/* Image de fond */}
       <div className="absolute inset-0">
         <Image
-          src={imagePrincipale.url}
-          alt={imagePrincipale.alt}
+          src="/images/hero/hero-banner.png"
+          alt="Bannière éditoriale Génération+ — l'art de vivre après 55 ans, santé, vitalité et passions"
           fill
           className="object-cover opacity-60"
           sizes="100vw"
-          priority
+          priority={true}
         />
       </div>
 
