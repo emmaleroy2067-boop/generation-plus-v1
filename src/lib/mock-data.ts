@@ -36,8 +36,8 @@ export const articlesMock: ArticleMock[] = [
     titre: "Marcher 30 minutes par jour : les bienfaits prouvés après 55 ans",
     slug: { current: "marcher-30-minutes-bienfaits" },
     rubrique: "sante-vitalite",
-    datePublication: "2024-09-15T09:00:00Z",
-    dateModification: "2026-01-20T09:00:00Z",
+    datePublication: "2026-04-15T09:00:00Z",
+    dateModification: "2026-06-10T09:00:00Z",
     chapeau: "Une étude de l'Inserm confirme que la marche quotidienne réduit de 35% le risque cardiovasculaire après 55 ans. Nos conseils pratiques.",
     tempsLecture: 6,
     enAvant: true,
@@ -52,7 +52,7 @@ export const articlesMock: ArticleMock[] = [
     titre: "Investir en SCPI après 55 ans : la stratégie des experts",
     slug: { current: "investir-scpi-apres-55-ans" },
     rubrique: "argent-patrimoine",
-    datePublication: "2023-05-12T08:00:00Z",
+    datePublication: "2025-09-12T08:00:00Z",
     chapeau: "Les SCPI offrent un rendement moyen de 4,5% sans les contraintes de la gestion locative directe. Guide complet pour bien choisir.",
     tempsLecture: 8,
     imagePrincipale: {
@@ -66,8 +66,8 @@ export const articlesMock: ArticleMock[] = [
     titre: "Cap sur le Portugal : s'installer au soleil après 55 ans",
     slug: { current: "cap-portugal-soleil-55-ans" },
     rubrique: "voyages-evasion",
-    datePublication: "2022-06-10T10:00:00Z",
-    dateModification: "2025-03-18T10:00:00Z",
+    datePublication: "2025-05-10T10:00:00Z",
+    dateModification: "2026-03-18T10:00:00Z",
     chapeau: "Lisbonne, Porto ou l'Algarve ? Fiscalité, logement, santé : tout ce qu'il faut savoir pour préparer une nouvelle vie au soleil.",
     tempsLecture: 12,
     imagePrincipale: {
@@ -81,7 +81,7 @@ export const articlesMock: ArticleMock[] = [
     titre: "Apprendre le piano à 65 ans : le témoignage de Claude",
     slug: { current: "apprendre-piano-65-ans-temoignage" },
     rubrique: "loisirs-culture",
-    datePublication: "2024-03-08T09:00:00Z",
+    datePublication: "2026-03-08T09:00:00Z",
     chapeau: "Il s'est mis au piano à 65 ans. Deux ans plus tard, Claude se produit lors des concerts de son école de musique à Toulouse. Son secret.",
     tempsLecture: 5,
     imagePrincipale: {
@@ -95,7 +95,7 @@ export const articlesMock: ArticleMock[] = [
     titre: "Parler de sa succession à ses enfants : le guide bienveillant",
     slug: { current: "succession-parler-enfants-guide" },
     rubrique: "famille-transmission",
-    datePublication: "2023-11-05T11:00:00Z",
+    datePublication: "2025-11-05T11:00:00Z",
     chapeau: "Aborder le sujet de l'héritage en famille évite 80% des conflits. Voici comment engager cette conversation délicate avec sérénité.",
     tempsLecture: 7,
     imagePrincipale: {
